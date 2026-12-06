@@ -1,30 +1,48 @@
 # Regular Expression Templates
 
-A small library of functions to facilitate easier use of Regular Expressions in JS.
+A small library of functions to facilitate easier use of regular expressions in JS.
 
-_NB: This project takes advantage of the new test feature of Node.JS 20+._
+## Synopsis
 
-## isRegExpPattern(<REGEXP_STRING>) returns a BOOLEAN
+- **isRegExpPattern** validates a regular expression string.
+- **regExpString** converts a regular text string into an escaped RegExp string.
+- **regExpTemplate** creates a RegExp object from a formatted string.
+- **escapeRegExp** converts a regular text string into an RegExp string.
 
-A given string can be confirmed as being a valid Regular Expression using this predicate function.
+_NB: This project takes advantage of the new testing and coverage features of Node.JS 20+._
 
-E.g.
+### Dependencies
+
+The only dependency for this utility is JSMin that is used in development, not operation.
+
+---
+
+## Library definition in detail
+
+### isRegExpPattern(<REGEXP_STRING>) returns a BOOLEAN
+
+A given string can be confirmed as being a valid regular expression using this predicate function.
+
+#### Examples
 
 ```js
-isRegExpPattern(); // = false
-isRegExpPattern('['); // = false
-isRegExpPattern('Hello, World!'); // = true
-isRegExpPattern('^Hello,\\sWorld!?$'); // = true
-isRegExpPattern('^[Hello,\\sWorld!?$'); // =  false
+// PASSES
+isRegExpPattern('Hello, World!');
+isRegExpPattern('^Hello,\\sWorld!?$');
+
+// FAILURES
+isRegExpPattern();
+isRegExpPattern('[');
+isRegExpPattern('^[Hello,\\sWorld!?$');
 ```
 
 ---
 
-## regExpString(<TEMPLATE_LITERAL>) is a TAGGED_TEMPLATE that returns an escaped reg exp pattern.
+### regExpString(<TEMPLATE_LITERAL>) is a TAGGED_TEMPLATE that returns an escaped regular expression pattern.
 
-The regExpString tagged template (function) enables the preparation of a reg exp pattern (string) without the complication of additional escape characaters.
+The regExpString tagged template (function) enables the preparation of a regular expression pattern (string) without the complication of additional escape characaters.
 
-E.g.
+#### Example
 
 ```js
 regExpString`^Hello,\sWorld!?$` = '^Hello,\\sWorld!?$'
@@ -32,11 +50,11 @@ regExpString`^Hello,\sWorld!?$` = '^Hello,\\sWorld!?$'
 
 ---
 
-## regExpTemplate(<REGEXP_FLAGS_STRING>) returns a TAGGED_TEMPLATE
+### regExpTemplate(<REGEXP_FLAGS_STRING>) returns a TAGGED_TEMPLATE
 
 This function facilitates the creation of a JS `RegExp` object using a string pattern with formatting to aid comprehension and maintainability. This is achieved through the use of a template literal.
 
-E.g.
+#### Examples
 
 When testString = 'Hello, WorLd!'
 
@@ -75,7 +93,7 @@ testRETemplate`(
 )`;
 ```
 
-The RegExp returned would be be the same as the first example as the (comment) line starting with a hash (#) character is removed/ignored.
+The RegExp returned would be the same as the first example as the (comment) line starting with a hash (#) character is removed/ignored.
 
 Comments can start from midway of a line (to the end) but this means hash characters in the pattern have to be escaped.
 
@@ -95,11 +113,11 @@ returns:
 
 ---
 
-## escapeRegExp(<ESCAPED_STRING>) return an ESCAPED_REGEXP_STRING.
+### escapeRegExp(<ESCAPED_STRING>) return an ESCAPED_REGEXP_STRING.
 
-Converts an escaped string into a string comparible as a Regular Expression string.
+Converts an escaped string into a string comparible as a regular expression string.
 
-### Example
+#### Example
 
 Input
 

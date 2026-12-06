@@ -1,24 +1,37 @@
 {
-  "name": "reg-exp-templates",
-  "version": "1.0.0",
+  "name": "@tgjgilmore/js-reg-exp",
+  "version": "0.0.3",
+  "private": false,
   "description": "A small library of functions to facilitate easier use of Regular Expressions in JS",
-  "main": "index.js",
-  "type": "module",
-  "scripts": {
-    "test": "node --test",
-    "coverage": "node --test --experimental-test-coverage"
-  },
-  "author": "Tracy-Gregory Gilmore",
-  "license": "CC0-1.0",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/TracyGJG/reg-exp-templates.git"
-  },
   "keywords": [
     "RegExp",
     "Regular Expressions"
   ],
   "homepage": "https://github.com/TracyGJG/reg-exp-templates#readme",
+  "bugs": {
+    "url": "https://github.com/TracyGJG/reg-exp-templates/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TracyGJG/reg-exp-templates.git"
+  },
+  "license": "CC0-1.0",
+  "author": "Tracy-Gregory Gilmore",
+  "type": "module",
+  "main": "index.js",
+  "files": [
+    "/dist"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "coverage": "node --test --experimental-test-coverage",
+    "build": "./build.sh",
+    "pub": "npm publish --access public",
+    "log": "npm login --scope=@tgjgilmore"
+  },
+  "devDependencies": {
+    "jsmin": "1.0.1"
+  },
   "engines": {
     "node": ">=20.0.0"
   }
